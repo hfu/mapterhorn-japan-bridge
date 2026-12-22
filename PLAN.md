@@ -803,6 +803,20 @@ Order is fixed (D186). Paths are relative to `hfu-mapterhorn/pipelines`.
 - Dashboard (`mapterhorn-monitor`) generation-independence; see §9.
 - Re-run the documentation staleness audit once at 2号 launch (§9).
 
+### 8.10 2号の検討事項: 急な海岸の GLO-30 の帯(2026-12-23、Project Yotei で発見)
+
+GSI の DEM が値を持たない水面は `sea`(GLO-30)で埋まる。GLO-30 は 30 m 解像度なので、急な海岸では陸の高さが
+海側へ細い帯として残る。公開中の橋渡し版でも確認した(読み取りのみ): シリパ山とチキウ岬で、GSI の値がなく
+sea 層が 5 m を超える地点を各200点抜き出すと、橋渡し版も全点で 1 m 超(中央値 10.8 m / 6.1 m)。
+**測っていないもの**: 全国での量、mapterhorn 本家の配信に同じ帯があるか。
+
+Yotei の直し方(`dwg7/yotei` の `tools/blend.py` `clamp_sea`、`documents/DECISIONS.md` Y22): 外海(sea 層が 2 m
+以下)と 1 m・5 m データの両方から約100 m 以内の sea 画素は、0 m より上に立たせない。シリパでは帯が 22 画素まで減った。
+代償は、その帯の中で GLO-30 にしかない岩や構造物が消えること。
+
+橋渡し版に入れるなら `aggregation_merge.py`(どの階層が画素を埋めたかのマスクがある)。「2号はコード変更なし」の
+方針と衝突するので、入れるかは Hidenori の判断。
+
 ## 9. 1.5号 runからの教訓(2026-09-05時点、2号への申し送り)
 
 1.5号は着手前の設計・独立レビュー(DECISIONS.md D122-D127)、本番稼働
