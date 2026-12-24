@@ -21,6 +21,33 @@ entry rather than mixing within a sentence. Anything meant for Japanese
 volunteers to read (e.g. a coordination issue) carries a Japanese summary
 next to the English.
 
+## Pull requests: the agent reviews and merges (Hidenori, 2026-12-24)
+
+Be wrong early and fix early, instead of waiting for a check before
+merging. Changes go through a pull request, and the agent working here
+reviews and merges it. This covers the repositories Hidenori maintains
+that this agent works on (this one and the `hfu/mapterhorn` fork) --
+not other people's or organisations' repositories (`mapterhorn/*`
+included), and not pull requests from outside contributors.
+
+- Before merging: reread the diff, run the checks there are, and write
+  in the pull request what was checked and what was not. A push to a
+  public repository is public at once: check for secrets and private
+  content before pushing.
+- After merging: check what it publishes (Pages, CI). If it is broken,
+  revert or fix through another pull request, record the mistake, and
+  tell Hidenori briefly.
+- Commit messages and pull request texts in these repositories need no
+  prior approval.
+- Still Hidenori's approval: publishing, replacing or deleting data
+  (Source Cooperative uploads and publishing to `stars` included),
+  rewriting history or force-pushing, operating production hosts (Pages
+  that publish on merge are part of the merge), anything sent to
+  outside people (issues and upstream posts included), changes to cost,
+  permissions or settings, and anything waiting for Hidenori's go.
+- For a change that affects published data or production, a review from
+  another context is recommended, not required.
+
 ## Mission
 
 Produce Mapterhorn-format terrain tiles (PMTiles, Terrarium encoding)
